@@ -1,0 +1,17 @@
+# ML Pipeline Dependencies
+scikit-learn>=1.4.0
+pandas>=2.2.0
+numpy>=1.26.0
+joblib>=1.3.0
+
+# Model Serving
+fastapi>=0.115.0
+uvicorn>=0.30.0
+pydantic>=2.10.0
+
+# Monitoring & Logging
+python-json-logger>=2.0.7
+
+# Development
+pytest>=8.0.0
+httpx>=0.27.0
