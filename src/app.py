@@ -392,17 +392,21 @@ def main():
     with col1:
         st.markdown("### ✍️ Enter Text to Analyze")
 
-        # Check for example text
-        default_text = st.session_state.get("example_text", "")
-        if default_text:
+        # Check for example text and set it in session state
+        if "example_text" in st.session_state:
+            st.session_state.text_input = st.session_state.example_text
             del st.session_state.example_text
+
+        # Initialize text_input in session state if not present
+        if "text_input" not in st.session_state:
+            st.session_state.text_input = ""
 
         text_input = st.text_area(
             "Enter one or more sentences (one per line for batch analysis):",
-            value=default_text,
             height=150,
             placeholder="Type or paste your text here...\n\nExample:\nThis product is amazing!\nTerrible experience, would not recommend.",
             label_visibility="collapsed",
+            key="text_input",
         )
 
         col_btn1, col_btn2, _ = st.columns([1, 1, 2])
