@@ -1,13 +1,13 @@
 # ML Pipeline Demo
 
-A portfolio project demonstrating **ML pipelines**, **model deployment**, and **CDN integration** (CloudFront & Akamai).
+A portfolio project demonstrating **ML pipelines** and **model deployment** with a beautiful Streamlit UI.
 
 ## Features
 
 - ✅ **ML Pipeline**: Data preprocessing, model training, evaluation, serialization
 - ✅ **Model Deployment**: FastAPI REST API for real-time inference
-- ✅ **CDN Configuration**: Production-ready configs for Akamai and CloudFront
-- ✅ **Monitoring**: Health checks, metrics logging, request tracing
+- ✅ **Interactive UI**: Streamlit app with real-time sentiment analysis
+- ✅ **Monitoring**: Health checks, metrics logging, version tracking
 
 ## Quick Start
 
@@ -81,12 +81,7 @@ ml-pipeline-demo/
 │   ├── app.py           # Streamlit UI (recommended)
 │   ├── pipeline.py      # ML pipeline (preprocessing, training, evaluation)
 │   └── server.py        # FastAPI model deployment server
-├── config/
-│   ├── akamai.json      # Akamai Property Manager config
-│   ├── cloudfront.json  # AWS CloudFront distribution config
-│   └── cdn-setup.md     # CDN setup guide
-├── models/              # Trained model artifacts
-├── static/              # Static assets (served via CDN)
+├── models/              # Trained model artifacts (auto-generated)
 └── requirements.txt
 ```
 
@@ -130,28 +125,15 @@ model = LogisticRegression(
 | `/api/v1/predict` | POST | Single/batch predictions |
 | `/docs` | GET | Interactive API documentation |
 
-## CDN Integration
-
-See [config/cdn-setup.md](config/cdn-setup.md) for detailed setup instructions.
-
-### Cache Strategy
-- **Static assets**: 1 year TTL, immutable
-- **API endpoints**: No caching, pass-through
-- **Model files**: 7 day TTL, version-keyed
-
-### Supported CDNs
-- **Akamai**: Enterprise-grade, 4000+ edge locations
-- **AWS CloudFront**: AWS-native, pay-as-you-go
-
 ## Skills Demonstrated
 
 | Skill | Implementation |
 |-------|----------------|
 | ML Pipelines | `pipeline.py` - preprocessing, training, evaluation |
-| Model Deployment | `server.py` - FastAPI with health checks |
+| Model Deployment | `server.py` - FastAPI REST API with health checks |
 | Model Monitoring | Metrics logging, version tracking |
-| CDN (Akamai) | `config/akamai.json` - Property Manager rules |
-| CDN (CloudFront) | `config/cloudfront.json` - Distribution config |
+| Interactive UI | `app.py` - Streamlit with session state |
+| Python Best Practices | Type hints, docstrings, modular design |
 
 ## License
 
