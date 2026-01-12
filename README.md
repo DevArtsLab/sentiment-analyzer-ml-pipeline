@@ -27,6 +27,19 @@ cd src
 python pipeline.py
 ```
 
+### 3. Launch the Streamlit UI (Recommended)
+
+```bash
+cd src
+streamlit run app.py
+```
+
+Opens at `http://localhost:8501` with:
+- 🎯 Beautiful gradient UI
+- 📊 Real-time sentiment analysis
+- 📈 Analysis history tracking
+- 🎲 Quick example buttons
+
 Output:
 ```
 ML Pipeline Demo: Sentiment Classification
@@ -65,6 +78,7 @@ curl -X POST http://localhost:8000/api/v1/predict \
 ```
 ml-pipeline-demo/
 ├── src/
+│   ├── app.py           # Streamlit UI (recommended)
 │   ├── pipeline.py      # ML pipeline (preprocessing, training, evaluation)
 │   └── server.py        # FastAPI model deployment server
 ├── config/
