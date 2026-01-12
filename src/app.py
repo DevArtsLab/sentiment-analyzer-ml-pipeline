@@ -305,28 +305,73 @@ def render_sidebar():
         st.markdown("### 📊 Analysis History")
 
         if st.session_state.history:
-            for item in reversed(st.session_state.history[-10:]):
-                sentiment_class = (
-                    "history-positive"
-                    if item["sentiment"] == "positive"
-                    else "history-negative"
-                )
-                emoji = "👍" if item["sentiment"] == "positive" else "👎"
+            # Show count
+            pos_count = sum(
+                1 for h in st.session_state.history if h["sentiment"] == "positive"
+            )
+            neg_count = len(st.session_state.history) - pos_count
+            st.markdown(
+                f"""
+                <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                    <span style="background: #d4edda; padding: 0.25rem 0.75rem; border-radius: 1rem; font-size: 0.8rem;">
+                        😊 {pos_count} positive
+                    </span>
+                    <span style="background: #f8d7da; padding: 0.25rem 0.75rem; border-radius: 1rem; font-size: 0.8rem;">
+                        😞 {neg_count} negative
+                    </span>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+            # Show recent history with better formatting
+            for item in reversed(st.session_state.history[-8:]):
+                sentiment = item["sentiment"]
+                confidence = item["confidence"]
+                text = item["text"]
+
+                bg_color = "#f0fdf4" if sentiment == "positive" else "#fef2f2"
+                border_color = "#22c55e" if sentiment == "positive" else "#ef4444"
+                emoji = "😊" if sentiment == "positive" else "😞"
+
                 st.markdown(
                     f"""
-                    <div class="history-item {sentiment_class}">
-                        {emoji} {item['text'][:40]}{'...' if len(item['text']) > 40 else ''}
+                    <div style="
+                        background: {bg_color};
+                        border-left: 3px solid {border_color};
+                        padding: 0.6rem 0.8rem;
+                        border-radius: 0.5rem;
+                        margin-bottom: 0.5rem;
+                        font-size: 0.85rem;
+                    ">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+                            <span>{emoji} <strong>{sentiment.title()}</strong></span>
+                            <span style="color: #6b7280; font-size: 0.75rem;">{confidence:.0%}</span>
+                        </div>
+                        <div style="color: #374151; line-height: 1.3;">
+                            "{text[:50]}{'...' if len(text) > 50 else ''}"
+                        </div>
                     </div>
-                """,
+                    """,
                     unsafe_allow_html=True,
                 )
 
+            st.markdown("<br>", unsafe_allow_html=True)
             if st.button("🗑️ Clear History", use_container_width=True):
                 st.session_state.history = []
                 st.session_state.total_analyzed = 0
                 st.rerun()
         else:
-            st.info("No analysis history yet. Start analyzing text!")
+            st.markdown(
+                """
+                <div style="text-align: center; padding: 2rem 1rem; color: #9ca3af;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📝</div>
+                    <div>No history yet</div>
+                    <div style="font-size: 0.8rem;">Analyze some text to get started!</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
         st.markdown("---")
         st.markdown("### 🎯 Quick Examples")
