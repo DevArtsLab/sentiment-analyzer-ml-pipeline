@@ -9,6 +9,10 @@ A portfolio project demonstrating **ML pipelines** and **model deployment** with
 - ✅ **Interactive UI**: Streamlit app with real-time sentiment analysis
 - ✅ **Monitoring**: Health checks, metrics logging, version tracking
 
+## UI Demo
+
+![Streamlit UI Demo](images/screenshot.png)
+
 ## Quick Start
 
 ### 1. Setup Environment
