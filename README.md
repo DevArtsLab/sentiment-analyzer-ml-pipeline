@@ -1,6 +1,6 @@
-# ML Pipeline Demo
+# Sentiment Analyzer
 
-A portfolio project demonstrating **ML pipelines** and **model deployment** with a beautiful Streamlit UI.
+Demonstrating **ML pipelines** and **model deployment**.
 
 ## Features
 
